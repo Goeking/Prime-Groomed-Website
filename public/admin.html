@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Prime Groomed Concept</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body data-page="admin">
+  <main class="container section">
+    <section id="login-view" class="narrow" hidden>
+      <h1>Admin sign-in</h1>
+      <form id="login-form" class="form">
+        <label>Email <input name="email" type="email" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn btn-gold" type="submit">Sign in</button>
+        <p id="login-msg" class="msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dash-view" hidden>
+      <div class="toolbar">
+        <h1>Dashboard</h1>
+        <div><span class="meta" id="admin-email"></span> <button id="logout" class="btn btn-outline">Log out</button></div>
+      </div>
+      <p id="admin-msg" class="msg" aria-live="polite"></p>
+
+      <nav class="tabs">
+        <button data-tab="products" class="active">Products</button>
+        <button data-tab="services">Services</button>
+        <button data-tab="orders">Orders</button>
+        <button data-tab="bookings">Bookings</button>
+      </nav>
+
+      <section id="tab-products" class="tab">
+        <form id="product-form" class="form-inline" style="margin-bottom:16px">
+          <label>Name <input name="name" required minlength="2"></label>
+          <label>Category <input name="category" required minlength="2"></label>
+          <label>Price (₦) <input name="priceNaira" type="number" min="1" step="0.01" required></label>
+          <label>Stock <input name="stock" type="number" min="0" required value="0"></label>
+          <label>Image URL <input name="imageUrl" placeholder="https://… or /path"></label>
+          <label>Description <input name="description"></label>
+          <label><span><input type="checkbox" name="featured"> Featured</span></label>
+          <label><span><input type="checkbox" name="active" checked> Active</span></label>
+          <button class="btn btn-gold" type="submit">Add product</button>
+        </form>
+        <div id="products-table"></div>
+      </section>
+
+      <section id="tab-services" class="tab" hidden>
+        <form id="service-form" class="form-inline" style="margin-bottom:16px">
+          <label>Name <input name="name" required minlength="2"></label>
+          <label>Duration (min) <input name="durationMin" type="number" min="5" max="480" required></label>
+          <label>Price (₦) <input name="priceNaira" type="number" min="1" step="0.01" required></label>
+          <label>Description <input name="description"></label>
+          <label><span><input type="checkbox" name="active" checked> Active</span></label>
+          <button class="btn btn-gold" type="submit">Add service</button>
+        </form>
+        <div id="services-table"></div>
+      </section>
+
+      <section id="tab-orders" class="tab" hidden><div id="orders-table"></div></section>
+      <section id="tab-bookings" class="tab" hidden><div id="bookings-table"></div></section>
+    </section>
+  </main>
+
+  <div id="site-footer" hidden></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
